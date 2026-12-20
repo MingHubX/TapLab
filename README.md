@@ -16,7 +16,7 @@ Native keyboard sounds for macOS. Six tones, adjustable release sounds and optio
 
 需要 **macOS 14 或更高版本**。预编译包适用于 Apple 芯片的 Mac，界面为简体中文。
 
-1. 在 [Releases](https://github.com/MingHubX/TapLab/releases/latest) 下载 `macOS-arm64.zip` 结尾的文件。解压后把 `TapLab.app` 放到准备长期使用的位置再打开。
+1. 在 [Releases](https://github.com/MingHubX/TapLab/releases/latest) 下载并打开 `.dmg`，将 TapLab 拖到右侧的「应用程序」文件夹。复制完成后弹出磁盘映像，从「应用程序」打开 TapLab。也可以下载 `.zip`，解压后将 `TapLab.app` 移到「应用程序」。
 2. 点击顶部音色，连续敲几次同一个字母。切换到 C 模式，按住空格再松开，调节回弹音量。
 3. 只想试听时，保持「后台音效」关闭即可。点击屏幕键帽也能试听，无需输入文字。
 
