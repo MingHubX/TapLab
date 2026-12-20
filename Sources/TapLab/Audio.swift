@@ -99,7 +99,6 @@ final class AudioRack {
                 engine.mainMixerNode.outputVolume = volume * 0.72
                 engine.prepare()
                 try engine.start()
-                for voice in voices { voice.play() }
             }
             onFailure?(false)
         } catch {
@@ -111,9 +110,12 @@ final class AudioRack {
         guard gain > 0, volume > 0, engine.isRunning, let clip = bank[sample] else { return }
         let voice = voices[cursor]
         cursor = (cursor + 1) % voices.count
+        // A nil timestamp on a running player defers the attack. Give each hit
+        // its own sample-zero start, even when reusing a voice from the pool.
+        if voice.isPlaying { voice.stop() }
         voice.volume = gain
-        if !voice.isPlaying { voice.play() }
-        voice.scheduleBuffer(clip, at: nil, options: .interrupts)
+        voice.scheduleBuffer(clip, completionHandler: nil)
+        voice.play()
     }
 
     // Changing mixer volume or replacing the bank leaves scheduled buffers intact.

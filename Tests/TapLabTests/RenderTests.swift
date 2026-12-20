@@ -197,8 +197,11 @@ extension RenderTests {
                 let peak = UnsafeBufferPointer(start: block.floatChannelData![0], count: 480).map { abs($0) }.max()!
                 peaks.append(peak)
             }
-            for (start, _) in hits { XCTAssertGreaterThan(peaks[start...start+1].max()!, 0.02) }
-            XCTAssertGreaterThan(peaks[19...20].max()!, 0.01)
+            for (start, code) in hits {
+                XCTAssertGreaterThan(peaks[start...start+1].max()!, 0.02,
+                                     "\(tone) key \(code) at \(start * 10) ms, peaks \(peaks[start...start+3])")
+            }
+            XCTAssertGreaterThan(peaks[19...20].max()!, 0.01, "\(tone) first release")
             XCTAssertLessThan(peaks.max()!, 0.98)
             XCTAssertEqual(peaks[198], 0, accuracy: 0.00001)
             signatures.insert(peaks)
