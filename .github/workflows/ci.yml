@@ -1,0 +1,30 @@
+name: macOS
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: macos-15
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Run unit and offline audio tests
+        run: swift test
+      - name: Build and verify app
+        env:
+          TAPLAB_SIGN_IDENTITY: "-"
+        run: |
+          ./build.sh
+          codesign --verify --strict TapLab.app
+          for clip in Sources/TapLab/Samples/*.wav; do
+            cmp "$clip" "TapLab.app/Contents/Resources/${clip##*/}"
+          done

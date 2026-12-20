@@ -1,0 +1,16 @@
+.build/
+.swiftpm/
+.DS_Store
+DerivedData/
+xcuserdata/
+*.xcuserstate
+*.app/
+*.dSYM/
+*.zip
+*.p12
+*.mobileprovision
+.env
+.env.*
+
+# Local design notes
+/macOS 键盘音效 App 开发路线.md

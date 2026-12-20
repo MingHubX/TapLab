@@ -1,0 +1,64 @@
+# TapLab
+
+[![macOS](https://github.com/MingHubX/TapLab/actions/workflows/ci.yml/badge.svg)](https://github.com/MingHubX/TapLab/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/MingHubX/TapLab)](https://github.com/MingHubX/TapLab/releases/latest)
+[![License](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
+
+**给 Mac 键盘换一种声音。** 在窗口里比较六种音色，调节按下和松手时的音量，也可以打开后台音效，在其他应用里打字时听到相同的声音。
+
+Native keyboard sounds for macOS. Six tones, adjustable release sounds and optional background playback. Runs offline with no typing history or keystroke counts.
+
+[下载最新版](https://github.com/MingHubX/TapLab/releases/latest) · [试听六种音色](TapLab-Tones.wav?raw=true) · [试听三种模式](TapLab-ABC.wav?raw=true) · [更新记录](CHANGELOG.md)
+
+![TapLab 的音色选择、试听键盘和音量调节窗口](Panel.png)
+
+## 快速开始
+
+需要 **macOS 14 或更高版本**。预编译包适用于 Apple 芯片的 Mac，界面为简体中文。
+
+1. 在 [Releases](https://github.com/MingHubX/TapLab/releases/latest) 下载 `macOS-arm64.zip` 结尾的文件。解压后把 `TapLab.app` 放到准备长期使用的位置再打开。
+2. 点击顶部音色，连续敲几次同一个字母。切换到 C 模式，按住空格再松开，调节回弹音量。
+3. 只想试听时，保持「后台音效」关闭即可。点击屏幕键帽也能试听，无需输入文字。
+
+发布包使用临时签名，未经 Apple 公证。若 macOS 阻止打开，可以按下方步骤从源码构建。更新前请从菜单栏退出旧版。
+
+## 选择声音
+
+[六种音色对比](TapLab-Tones.wav?raw=true)使用相同的打字节奏，每两秒切换一次，依次为青轴、红轴、茶轴、黑轴、静音轴和磁轴模拟。静音轴保留轻微敲击声。磁轴模拟由红轴录音加工而成。
+
+| 模式 | 听到的声音 | [试听文件](TapLab-ABC.wav?raw=true)起点 |
+| --- | --- | --- |
+| A · 固定单音 | 每次按下播放同一个声音 | 0 秒 |
+| B · 多音轮换 | 普通键和空格各自轮换三段录音 | 2.6 秒 |
+| C · 按下与回弹 | 松开时再播放与按下配对的回弹声 | 5.2 秒 |
+
+左右 Command、Control、Shift 和 Option 都可以单独发声。按住不放不会连响。使用 Command 或 Control 组合键时，组合中的字母键不会额外发声。试听文件由音频引擎离线渲染，实际延迟取决于音频设备。
+
+## 后台音效与隐私
+
+- 首次开启「后台音效」时，在「系统设置 → 隐私与安全性 → 输入监控」中允许 TapLab。按系统提示重启应用，或点击「重新检测」。状态显示「后台播放中」后，切到其他应用试打。
+- 开启后台音效时，关闭窗口后仍可从菜单栏切换音色、静音或退出。关闭后台音效、静音或将主音量调至零都会停止全局监听。
+- 后台只读监听使用按键代码、修饰键和按下或松开状态来播放声音，不提取输入文字，不保存按键记录或次数。系统安全输入开启时暂停监听。部分密码框可能不启用安全输入，输入敏感内容前可手动关闭后台音效。
+- 窗口里的试打文字会在退出时丢弃，请勿在此输入密码。音色、模式、音量和开关偏好只保存在本机。无需联网或麦克风。
+
+**更新后只有窗口内有声音？** 先检查静音、主音量和输入监控。如果旧版授权已经勾选却仍然无效，点击「定位应用」确认路径，再到输入监控中用当前应用替换旧条目。音频设备切换后若出现「重试音频」，请确认系统输出设备可用，再点该按钮。
+
+## 从源码构建
+
+安装包含 Swift 5.9 或更高版本和 macOS 14 SDK 或更新 SDK 的 Xcode 或命令行工具。项目使用 Swift Package Manager，已包含全部 72 个 WAV 样本。
+
+```sh
+git clone https://github.com/MingHubX/TapLab.git
+cd TapLab
+swift test
+./build.sh
+open TapLab.app
+```
+
+也可以用 Xcode 打开 `Package.swift`。如需测试后台音效，请使用打包后的应用。构建脚本在本机只有一个有效的 Apple Development 身份时使用该身份，否则使用临时签名。可通过 `TAPLAB_SIGN_IDENTITY` 指定签名身份。
+
+## 参与开发与许可
+
+欢迎[报告问题](https://github.com/MingHubX/TapLab/issues/new/choose)或提交改进。测试、工程结构和音频制作步骤见[贡献指南](CONTRIBUTING.md)。
+
+代码采用 [MIT 许可](LICENSE)。原始录音由五位创作者以 CC0 1.0 发布，详见[音源与处理说明](THIRD_PARTY_NOTICES.md)。
