@@ -5,12 +5,12 @@ enum Tone: String, CaseIterable {
 
     var title: String {
         switch self {
-        case .blue: "青轴"
-        case .red: "红轴"
-        case .brown: "茶轴"
-        case .black: "黑轴"
-        case .silent: "静音轴"
-        case .magnetic: "磁轴模拟"
+        case .blue: "Blue"
+        case .red: "Red"
+        case .brown: "Brown"
+        case .black: "Black"
+        case .silent: "Silent"
+        case .magnetic: "Magnetic"
         }
     }
 
@@ -23,7 +23,11 @@ enum SoundBank {
     enum LoadFailure: Error { case missing(String), invalid(String) }
     static func load(_ tone: Tone = .blue) throws -> [Sample: AVAudioPCMBuffer] {
         var bank: [Sample: AVAudioPCMBuffer] = [:]
+        #if SWIFT_PACKAGE
         let resources: Bundle = Bundle.main.bundleIdentifier == "local.taplab.studio" ? .main : .module
+        #else
+        let resources = Bundle.main
+        #endif
         for sample in Sample.all {
             guard let url = resources.url(forResource: tone.file(sample), withExtension: "wav")
             else { throw LoadFailure.missing(tone.file(sample)) }

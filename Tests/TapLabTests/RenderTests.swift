@@ -145,18 +145,44 @@ final class RenderTests: XCTestCase {
         let url = output.deletingLastPathComponent().appendingPathComponent("Tools/Info.plist")
         let info = try PropertyListSerialization.propertyList(from: Data(contentsOf: url), format: nil)
         let version = try XCTUnwrap((info as? [String: Any])?["CFBundleShortVersionString"] as? String)
-        let host = NSHostingView(rootView: Panel(studio: studio, version: version).preferredColorScheme(.light))
-        host.frame.size = host.fittingSize
-        let window = NSWindow(contentRect: host.bounds, styleMask: .borderless, backing: .buffered, defer: false)
-        window.appearance = NSAppearance(named: .aqua)
-        window.contentView = host
-        host.layoutSubtreeIfNeeded()
-        XCTAssertEqual(host.bounds.width, 837)
-        XCTAssertLessThan(host.bounds.height, 660)
-        XCTAssertNotNil(studio.editor)
-        let bitmap = try XCTUnwrap(host.bitmapImageRepForCachingDisplay(in: host.bounds))
-        host.cacheDisplay(in: host.bounds, to: bitmap)
-        try bitmap.representation(using: .png, properties: [:])?.write(to: output.appendingPathComponent("Panel.png"))
+        func render(_ file: String, _ size: CGSize, _ appearance: NSAppearance.Name) throws {
+            let host = NSHostingView(rootView: Panel(studio: studio, version: version))
+            host.sizingOptions = []
+            let window = NSWindow(contentRect: CGRect(origin: .zero, size: size), styleMask: .borderless,
+                                  backing: .buffered, defer: false)
+            window.appearance = NSAppearance(named: appearance)
+            window.contentView = host
+            host.layoutSubtreeIfNeeded()
+            XCTAssertEqual(host.bounds.size, size)
+            let editor = try XCTUnwrap(studio.editor)
+            XCTAssertEqual(editor.accessibilityLabel(), "Typing Area")
+            XCTAssertGreaterThan(editor.bounds.width, 400)
+            let bitmap = try XCTUnwrap(host.bitmapImageRepForCachingDisplay(in: host.bounds))
+            host.cacheDisplay(in: host.bounds, to: bitmap)
+            let png = try XCTUnwrap(bitmap.representation(using: .png, properties: [:]))
+            try png.write(to: output.appendingPathComponent(file))
+        }
+        try render("Panel.png", Panel.initialSize, .aqua)
+        studio.select(.red, audition: false)
+        try render("Panel-Dark.png", Panel.initialSize, .darkAqua)
+        studio.select(.magnetic, audition: false)
+        studio.mode = .varied
+        try render("Panel-Compact.png", CGSize(width: Panel.minimumSize.width, height: 690), .aqua)
+        studio.enableGlobal(true)
+        try render("Panel-Permission.png", Panel.minimumSize, .accessibilityHighContrastDarkAqua)
+        XCTAssertEqual(studio.globalState, .permission)
+    }
+
+    func testWaveformsUseBundledAudio() throws {
+        for tone in Tone.allCases {
+            let library = try XCTUnwrap(SampleEnvelope.library[tone])
+            for sample in Sample.all where !sample.space {
+                let profile = try XCTUnwrap(library[sample])
+                XCTAssertEqual(profile.heights.count, SampleEnvelope.bands)
+                XCTAssertTrue(profile.heights.allSatisfy { (0...1).contains($0) })
+                XCTAssertTrue(profile.heights.contains { $0 > 0.1 })
+            }
+        }
     }
 }
 

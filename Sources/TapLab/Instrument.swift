@@ -3,8 +3,12 @@ import Foundation
 enum Mode: Int, CaseIterable {
     case fixed, varied, bounce
     var letter: String { ["A", "B", "C"][rawValue] }
-    var title: String { ["固定单音", "多音轮换", "按下与回弹"][rawValue] }
-    var detail: String { ["所有键使用同一个声音", "普通键和空格分别轮换", "松开时播放回弹声"][rawValue] }
+    var title: String { ["Single", "Variation", "Press & Release"][rawValue] }
+    var detail: String {
+        ["Every key plays the same sound.",
+         "Keys and Space each cycle through three sounds.",
+         "Hear a second sound when you let go."][rawValue]
+    }
 }
 
 struct Sample: Hashable {

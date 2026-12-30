@@ -78,7 +78,7 @@ final class Studio: ObservableObject {
         do {
             try audio.select(choice)
         } catch {
-            toneError = "无法加载" + choice.title + "，请检查音效文件。"
+            toneError = "TapLab couldn’t load the \(choice.title) recordings. Choose another sound or reinstall TapLab to restore the audio files."
             return
         }
         toneError = nil
@@ -210,18 +210,19 @@ final class TapLab: NSObject, NSApplicationDelegate, NSWindowDelegate {
 
     func applicationDidFinishLaunching(_ notification: Notification) {
         installMenu()
-        let content = NSHostingView(rootView: Panel(studio: studio).preferredColorScheme(.light))
-        window = StudioWindow(contentRect: NSRect(origin: .zero, size: content.fittingSize),
-                              styleMask: [.titled, .closable, .miniaturizable],
+        let content = NSHostingView(rootView: Panel(studio: studio))
+        content.sizingOptions = []
+        window = StudioWindow(contentRect: NSRect(origin: .zero, size: Panel.initialSize),
+                              styleMask: [.titled, .closable, .miniaturizable, .resizable],
                               backing: .buffered, defer: false)
+        window.contentMinSize = Panel.minimumSize
         window.studio = studio
         window.delegate = self
         window.title = "TapLab"
         window.titleVisibility = .hidden
         window.titlebarAppearsTransparent = true
         window.isReleasedWhenClosed = false
-        window.appearance = NSAppearance(named: .aqua)
-        window.backgroundColor = NSColor(Palette.base)
+        window.backgroundColor = Palette.canvas
         window.contentView = content
         studio.statusChanged = { [weak self] in self?.refreshMenu() }
         NSWorkspace.shared.notificationCenter.addObserver(
@@ -305,18 +306,18 @@ final class TapLab: NSObject, NSApplicationDelegate, NSWindowDelegate {
             entry.representedObject = tone.rawValue
             entry.state = studio.tone == tone ? .on : .off
         }
-        let soundTitle = "键盘声音 · " + studio.tone.title
+        let soundTitle = "Switch Sound · " + studio.tone.title
         sounds.title = soundTitle
         menu.addItem(withTitle: soundTitle, action: nil, keyEquivalent: "").submenu = sounds
         for (name, action) in [
-            ("打开 TapLab", #selector(showPanel)),
-            (studio.global.muted ? "取消静音" : "静音", #selector(mute)),
-            ("关闭后台音效", #selector(disableGlobalSound))
+            ("Show TapLab", #selector(showPanel)),
+            (studio.global.muted ? "Unmute" : "Mute", #selector(mute)),
+            ("Turn Off Background Sound", #selector(disableGlobalSound))
         ] {
             menu.addItem(withTitle: name, action: action, keyEquivalent: "").target = self
         }
         menu.addItem(.separator())
-        menu.addItem(withTitle: "退出 TapLab", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
+        menu.addItem(withTitle: "Quit TapLab", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
         item.menu = menu
     }
 
@@ -324,20 +325,20 @@ final class TapLab: NSObject, NSApplicationDelegate, NSWindowDelegate {
         let main = NSMenu()
         let app = NSMenu()
         main.addItem(withTitle: "", action: nil, keyEquivalent: "").submenu = app
-        app.addItem(withTitle: "关于 TapLab", action: #selector(NSApplication.orderFrontStandardAboutPanel(_:)), keyEquivalent: "")
+        app.addItem(withTitle: "About TapLab", action: #selector(NSApplication.orderFrontStandardAboutPanel(_:)), keyEquivalent: "")
         app.addItem(.separator())
-        app.addItem(withTitle: "隐藏 TapLab", action: #selector(NSApplication.hide(_:)), keyEquivalent: "h")
-        app.addItem(withTitle: "退出 TapLab", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
-        let edit = NSMenu(title: "编辑")
+        app.addItem(withTitle: "Hide TapLab", action: #selector(NSApplication.hide(_:)), keyEquivalent: "h")
+        app.addItem(withTitle: "Quit TapLab", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
+        let edit = NSMenu(title: "Edit")
         main.addItem(withTitle: "", action: nil, keyEquivalent: "").submenu = edit
-        for (title, action, shortcut) in [("撤销","undo:","z"), ("重做","redo:","Z"), ("剪切","cut:","x"),
-                                         ("拷贝","copy:","c"), ("粘贴","paste:","v"), ("全选","selectAll:","a")] {
+        for (title, action, shortcut) in [("Undo", "undo:", "z"), ("Redo", "redo:", "Z"), ("Cut", "cut:", "x"),
+                                         ("Copy", "copy:", "c"), ("Paste", "paste:", "v"), ("Select All", "selectAll:", "a")] {
             edit.addItem(withTitle: title, action: Selector(action), keyEquivalent: shortcut)
         }
-        let windows = NSMenu(title: "窗口")
+        let windows = NSMenu(title: "Window")
         main.addItem(withTitle: "", action: nil, keyEquivalent: "").submenu = windows
-        windows.addItem(withTitle: "最小化", action: #selector(NSWindow.performMiniaturize(_:)), keyEquivalent: "m")
-        windows.addItem(withTitle: "关闭", action: #selector(NSWindow.performClose(_:)), keyEquivalent: "w")
+        windows.addItem(withTitle: "Minimize", action: #selector(NSWindow.performMiniaturize(_:)), keyEquivalent: "m")
+        windows.addItem(withTitle: "Close", action: #selector(NSWindow.performClose(_:)), keyEquivalent: "w")
         NSApp.mainMenu = main
     }
 }
@@ -366,11 +367,12 @@ struct Editor: NSViewRepresentable {
         view.isContinuousSpellCheckingEnabled = false
         view.allowsUndo = true
         view.font = .systemFont(ofSize: 18, weight: .medium)
-        view.textColor = NSColor(Palette.ink)
-        view.insertionPointColor = NSColor(Palette.blue)
+        view.textColor = .labelColor
+        view.insertionPointColor = .controlAccentColor
         view.textContainerInset = NSSize(width: 0, height: 5)
         view.delegate = context.coordinator
-        view.setAccessibilityLabel("打字试听区")
+        view.setAccessibilityLabel("Typing Area")
+        view.setAccessibilityHelp("Type to hear the selected switch sound. Text is discarded when you quit TapLab.")
         studio.editor = view
         return scroll
     }

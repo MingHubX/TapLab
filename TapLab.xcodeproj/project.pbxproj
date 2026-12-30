@@ -1,0 +1,214 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		B101D0AFDD45000100000001 /* TapLab.icns in Resources */ = {isa = PBXBuildFile; fileRef = B101D0AFDD45000200000001 /* TapLab.icns */; };
+		B101D0AFDD45000100000002 /* LICENSE in Resources */ = {isa = PBXBuildFile; fileRef = B101D0AFDD45000200000002 /* LICENSE */; };
+		B101D0AFDD45000100000003 /* THIRD_PARTY_NOTICES.md in Resources */ = {isa = PBXBuildFile; fileRef = B101D0AFDD45000200000003 /* THIRD_PARTY_NOTICES.md */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		B101D0AFDD45000200000001 /* TapLab.icns */ = {isa = PBXFileReference; lastKnownFileType = image.icns; path = TapLab.icns; sourceTree = "<group>"; };
+		B101D0AFDD45000200000002 /* LICENSE */ = {isa = PBXFileReference; lastKnownFileType = text; path = LICENSE; sourceTree = "<group>"; };
+		B101D0AFDD45000200000003 /* THIRD_PARTY_NOTICES.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = THIRD_PARTY_NOTICES.md; sourceTree = "<group>"; };
+		B101D0AFDD45000200000004 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		B101D0AFDD45000200000005 /* TapLab.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = TapLab.app; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFileSystemSynchronizedRootGroup section */
+		B101D0AFDD45000300000001 /* TapLab */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = Sources/TapLab;
+			sourceTree = "<group>";
+		};
+/* End PBXFileSystemSynchronizedRootGroup section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		B101D0AFDD45000400000001 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = ();
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		B101D0AFDD45000500000001 = {
+			isa = PBXGroup;
+			children = (
+				B101D0AFDD45000300000001 /* TapLab */,
+				B101D0AFDD45000500000002 /* Tools */,
+				B101D0AFDD45000200000002 /* LICENSE */,
+				B101D0AFDD45000200000003 /* THIRD_PARTY_NOTICES.md */,
+				B101D0AFDD45000500000003 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		B101D0AFDD45000500000002 /* Tools */ = {
+			isa = PBXGroup;
+			children = (
+				B101D0AFDD45000200000004 /* Info.plist */,
+				B101D0AFDD45000200000001 /* TapLab.icns */,
+			);
+			path = Tools;
+			sourceTree = "<group>";
+		};
+		B101D0AFDD45000500000003 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				B101D0AFDD45000200000005 /* TapLab.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		B101D0AFDD45000600000001 /* TapLab */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = B101D0AFDD45000B00000002 /* Build configuration list for PBXNativeTarget "TapLab" */;
+			buildPhases = (
+				B101D0AFDD45000900000001 /* Sources */,
+				B101D0AFDD45000400000001 /* Frameworks */,
+				B101D0AFDD45000800000001 /* Resources */,
+			);
+			buildRules = ();
+			dependencies = ();
+			fileSystemSynchronizedGroups = (
+				B101D0AFDD45000300000001 /* TapLab */,
+			);
+			name = TapLab;
+			productName = TapLab;
+			productReference = B101D0AFDD45000200000005 /* TapLab.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		B101D0AFDD45000700000001 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 2700;
+				LastUpgradeCheck = 2700;
+			};
+			buildConfigurationList = B101D0AFDD45000B00000001 /* Build configuration list for PBXProject "TapLab" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (en, Base);
+			mainGroup = B101D0AFDD45000500000001;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = B101D0AFDD45000500000003 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				B101D0AFDD45000600000001 /* TapLab */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		B101D0AFDD45000800000001 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B101D0AFDD45000100000001 /* TapLab.icns in Resources */,
+				B101D0AFDD45000100000002 /* LICENSE in Resources */,
+				B101D0AFDD45000100000003 /* THIRD_PARTY_NOTICES.md in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		B101D0AFDD45000900000001 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = ();
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		B101D0AFDD45000A00000001 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_MODULES = YES;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_TESTABILITY = YES;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = macosx;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		B101D0AFDD45000A00000002 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_MODULES = YES;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				SDKROOT = macosx;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+			};
+			name = Release;
+		};
+		B101D0AFDD45000A00000003 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Manual;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Tools/Info.plist;
+				PRODUCT_BUNDLE_IDENTIFIER = local.taplab.studio;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		B101D0AFDD45000A00000004 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Manual;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Tools/Info.plist;
+				PRODUCT_BUNDLE_IDENTIFIER = local.taplab.studio;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		B101D0AFDD45000B00000001 /* Build configuration list for PBXProject "TapLab" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				B101D0AFDD45000A00000001 /* Debug */,
+				B101D0AFDD45000A00000002 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		B101D0AFDD45000B00000002 /* Build configuration list for PBXNativeTarget "TapLab" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				B101D0AFDD45000A00000003 /* Debug */,
+				B101D0AFDD45000A00000004 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = B101D0AFDD45000700000001 /* Project object */;
+}

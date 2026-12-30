@@ -1,5 +1,11 @@
 # 更新记录
 
+## [0.4.0](https://github.com/MingHubX/TapLab/releases/tag/v0.4.0) · 2026-12-30
+
+- 主窗口、菜单栏和权限提示改用英文，窗口支持浅色与深色外观。
+- 试听六种音色时，可以查看内置录音的波形，点击屏幕键盘比较按下与松开时的声音。
+- 新增可直接打开的 Xcode 应用工程，包含全部 72 个音频样本。保留 Swift Package Manager 构建和测试入口。
+
 ## [0.3.4](https://github.com/MingHubX/TapLab/releases/tag/v0.3.4) · 2026-12-20
 
 首次公开源代码，提供 Apple 芯片版 macOS 应用。

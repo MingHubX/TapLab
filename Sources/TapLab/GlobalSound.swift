@@ -7,12 +7,12 @@ enum GlobalState: Equatable {
 
     var label: String {
         switch self {
-        case .off: "仅窗口内试听"
-        case .permission: "等待输入监控授权"
-        case .unavailable: "监听未启动，请重试或重新打开 TapLab"
-        case .playing: "后台播放中"
-        case .muted: "后台音效已静音"
-        case .secure: "安全输入期间暂停"
+        case .off: "Only in TapLab"
+        case .permission: "Input Monitoring required"
+        case .unavailable: "Can’t detect keys. Try again."
+        case .playing: "Active in other apps"
+        case .muted: "Muted"
+        case .secure: "Paused during secure input"
         }
     }
 }
